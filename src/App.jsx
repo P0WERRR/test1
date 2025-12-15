@@ -40,6 +40,20 @@ function App() {
     setTodos(todos.map(todo=> todo.id == id ? {...todo, completed: !todo.completed }: todo))
   }
 
+  useEffect(() => {
+    
+    const item = JSON.parse(localStorage.getItem("todos"));
+    if(item && item.length){
+      setTodos(item);
+    }
+  
+  }, [])
+  useEffect(() => {
+    
+    localStorage.setItem("todos", JSON.stringify(todos))
+  
+  }, [todos])
+  
 
 
 
